@@ -31,6 +31,7 @@
             class="tarefa"
             [class.concluida]="tarefa.situacao === 'Concluida'"
             [class.atrasada]="tarefa.atrasada"
+            [class.texto-escuro]="tarefa.situacao !== 'Concluida' && textoEscuro(tarefa.disciplinaCor)"
             [style.background-color]="tarefa.situacao === 'Concluida' ? null : tarefa.disciplinaCor"
             [title]="tarefa.titulo + ' - ' + tarefa.disciplinaNome"
             (click)="abrirTarefa(tarefa)"

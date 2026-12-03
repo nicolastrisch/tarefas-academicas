@@ -19,7 +19,8 @@
             @if (disciplina.semestre) { • {{ disciplina.semestre }} }
           </span>
           <div class="progresso">
-            <mat-progress-bar mode="determinate" [value]="progresso(disciplina)" [style.--cor]="disciplina.cor" />
+            <mat-progress-bar mode="determinate" [value]="progresso(disciplina)" [style.--cor]="disciplina.cor"
+              [attr.aria-label]="'Tarefas concluídas de ' + disciplina.nome" />
             <span>
               @if (disciplina.quantidadeTarefas === 0) {
                 Nenhuma tarefa

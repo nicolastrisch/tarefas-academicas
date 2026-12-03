@@ -4,6 +4,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatDialog } from '@angular/material/dialog';
 import { NOMES_SITUACAO, Tarefa } from '../../models/tarefa';
+import { CORES_TEXTO_ESCURO } from '../../models/disciplina';
 import { TarefaService } from '../../services/tarefa.service';
 import { FiltrosService } from '../../services/filtros.service';
 import { AvisoService } from '../../services/aviso.service';
@@ -77,6 +78,10 @@ export class Calendario implements OnInit {
     this.mes = new Date().getMonth() + 1;
     this.diaSelecionado = null;
     this.carregar();
+  }
+
+  textoEscuro(cor: string): boolean {
+    return CORES_TEXTO_ESCURO.includes(cor.toLowerCase());
   }
 
   selecionar(dia: DiaCalendario) {
